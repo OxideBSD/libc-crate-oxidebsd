@@ -153,7 +153,20 @@ s! {
         pub f_fsid: c_ulong,
         pub f_flag: c_ulong,
         pub f_namemax: c_ulong,
+        #[cfg(not(target_os = "oxidebsd"))]
         __f_reserved: Padding<[c_int; 6]>,
+        // OxideBSD's musl, as NetBSD's statvfs: the file system's type number and name, where it
+        // is mounted and what from.
+        #[cfg(target_os = "oxidebsd")]
+        pub f_type: c_uint,
+        #[cfg(target_os = "oxidebsd")]
+        __f_reserved: Padding<[c_int; 5]>,
+        #[cfg(target_os = "oxidebsd")]
+        pub f_fstypename: [c_char; 32],
+        #[cfg(target_os = "oxidebsd")]
+        pub f_mntonname: [c_char; 1024],
+        #[cfg(target_os = "oxidebsd")]
+        pub f_mntfromname: [c_char; 1024],
     }
 
     // FIXME(1.0,deprecate): lfs binding to be removed
@@ -174,7 +187,20 @@ s! {
         pub f_fsid: c_ulong,
         pub f_flag: c_ulong,
         pub f_namemax: c_ulong,
+        #[cfg(not(target_os = "oxidebsd"))]
         __f_reserved: Padding<[c_int; 6]>,
+        // OxideBSD's musl, as NetBSD's statvfs: the file system's type number and name, where it
+        // is mounted and what from.
+        #[cfg(target_os = "oxidebsd")]
+        pub f_type: c_uint,
+        #[cfg(target_os = "oxidebsd")]
+        __f_reserved: Padding<[c_int; 5]>,
+        #[cfg(target_os = "oxidebsd")]
+        pub f_fstypename: [c_char; 32],
+        #[cfg(target_os = "oxidebsd")]
+        pub f_mntonname: [c_char; 1024],
+        #[cfg(target_os = "oxidebsd")]
+        pub f_mntfromname: [c_char; 1024],
     }
 
     // PowerPC implementations are special, see the subfolders
